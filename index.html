@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️ — A Surprise For You</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<div id="loading-screen">
+  <div class="loader-heart"><i class="fa-solid fa-heart"></i></div>
+  <p>Wrapping up your surprise...</p>
+</div>
+
+<!-- ===================== CURSOR TRAIL / GLOW ===================== -->
+<div id="cursor-glow"></div>
+
+<!-- ===================== PROGRESS BAR ===================== -->
+<div id="scroll-progress"></div>
+
+<!-- ===================== FLOATING BACKGROUND ELEMENTS ===================== -->
+<div id="floating-hearts-bg" aria-hidden="true"></div>
+<div id="floating-sparkles-bg" aria-hidden="true"></div>
+
+<!-- ===================== BACKGROUND MUSIC ===================== -->
+<audio id="bg-music" loop>
+  <source src="music/music_shory.mp3" type="audio/mpeg">
+</audio>
+<button id="music-toggle" class="floating-control" title="Play Music">
+  <i class="fa-solid fa-music"></i>
+</button>
+
+<!-- ===================== THEME TOGGLE ===================== -->
+<button id="theme-toggle" class="floating-control" title="Toggle Day/Night">
+  <i class="fa-solid fa-sun"></i>
+</button>
+
+<!-- ===================== BACK TO TOP ===================== -->
+<button id="back-to-top" class="floating-control" title="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- =========================================================
+     SECTION 1 — WELCOME SCREEN
+========================================================= -->
+<section id="welcome-screen">
+  <div class="welcome-content">
+    <p class="eyebrow">✨ From My Heart ✨</p>
+    <h1 class="glow-text">Happy Birthday Ashi <i class="fa-solid fa-heart beat"></i></h1>
+    <p class="subtitle">something special just for you...</p>
+    <button id="open-surprise-btn" class="glow-button">
+      <span>Open Your Surprise</span>
+      <i class="fa-solid fa-gift"></i>
+    </button>
+  </div>
+</section>
+
+<!-- Main site content, revealed after clicking the button -->
+<main id="main-content" hidden>
+
+  <!-- =========================================================
+       SECTION 2 — BIRTHDAY HERO
+  ========================================================= -->
+  <section id="hero" class="section">
+    <div id="confetti-canvas-wrap"><canvas id="confetti-canvas"></canvas></div>
+    <div class="balloons" aria-hidden="true">
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+    </div>
+    <div class="hero-content">
+      <h2 class="script-heading">For my Ashi, the most beautiful girl</h2>
+      <p id="typing-text" class="typing-text"></p>
+      <div class="countdown" id="countdown">
+        <div class="countdown-box"><span id="cd-days">00</span><label>Days</label></div>
+        <div class="countdown-box"><span id="cd-hours">00</span><label>Hours</label></div>
+        <div class="countdown-box"><span id="cd-mins">00</span><label>Mins</label></div>
+        <div class="countdown-box"><span id="cd-secs">00</span><label>Secs</label></div>
+      </div>
+      <p class="countdown-caption">until your next magical day ✨</p>
+    </div>
+    <div class="scroll-arrow bounce"><i class="fa-solid fa-chevron-down"></i></div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3 — MEMORY GALLERY
+  ========================================================= -->
+  <section id="gallery" class="section">
+    <h2 class="section-title">Our Memories <i class="fa-solid fa-camera-retro"></i></h2>
+    <p class="section-subtitle">Every moment with you is special, but this memory will always be my favorite because it reminds me how lucky I am to have you.
+</p>
+    <div class="gallery-grid">
+      <div class="gallery-item tilt" data-caption="The day everything felt right.">
+        <img src="images/bothsmileimp.jpg" alt="Memory 1" loading="lazy">
+        <p class="caption">The day everything felt right 💫</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="That smile I fell for.">
+        <img src="images/single.jpeg" alt="Memory 2" loading="lazy">
+        <p class="caption">That smile I fell for 🥹</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="Our silly little moment.">
+        <img src="images/bothseat.jpg" alt="Memory 3" loading="lazy">
+        <p class="caption">Our silly little moment 😄</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="Somewhere, sometime, perfect.">
+        <img src="images/both3.jpg" alt="Memory 4" loading="lazy">
+        <p class="caption">Somewhere, sometime, perfect 🌙</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="You, being effortlessly you.">
+        <img src="images/single2.jpeg" alt="Memory 5" loading="lazy">
+        <p class="caption">You, being effortlessly you 🌸</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="A memory I keep replaying.">
+        <img src="images/both2.jpg" alt="Memory 6" loading="lazy">
+        <p class="caption">A memory I keep replaying 🎞️</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="The two of us, just being us.">
+        <img src="images/both4.jpg" alt="Memory 7" loading="lazy">
+        <p class="caption">The two of us, just being us 🤍</p>
+      </div>
+      <div class="gallery-item tilt" data-caption="My favorite kind of forever.">
+        <img src="images/both.jpeg" alt="Memory 8" loading="lazy">
+        <p class="caption">My favorite kind of forever ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span id="lightbox-close" class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Memory large view">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- =========================================================
+       SECTION 4 — REASONS WHY YOU'RE AMAZING
+  ========================================================= -->
+  <section id="reasons" class="section">
+    <h2 class="section-title">Reasons You're Amazing <i class="fa-solid fa-wand-magic-sparkles"></i></h2>
+    <p class="section-subtitle">Hover each card — just a few, out of endless reasons.</p>
+    <div class="reasons-grid">
+      <!-- 8 flip cards -->
+      <div class="flip-card tilt"><div class="flip-inner">
+        <div class="flip-front">❤️<span>Your Smile</span></div>
+        <div class="flip-back">It turns my worst days into good ones, instantly.</div>
+      </div></div>
+      <div class="flip-card tilt"><div class="flip-inner">
+        <div class="flip-front">🌸<span>Your Kindness</span></div>
+        <div class="flip-back">You care so gently for everyone, it inspires me daily.</div>
+      </div></div>
+      <div class="flip-card tilt"><div class="flip-inner">
+        <div class="flip-front">✨<span>Your Heart</span></div>
+        <div class="flip-back">So big, so warm — the safest place I know.</div>
+      </div></div>
+      <div class="flip-card tilt"><div class="flip-inner">
+        <div class="flip-front">😊<span>Your Laugh</span></div>
+        <div class="flip-back">My favorite sound in the entire world, no contest.</div>
+      </div></div>
+      <div class="flip-card tilt"><div class="flip-inner">
+        <div class="flip-front">🌙<span>Your Eyes</span></div>
+        <div class="flip-back">I still lose track of time whenever I look into them.</div>
+      </div></div>
+      <div class="flip-card tilt"><div class="flip-inner">
+        <div class="flip-front">🌈<span>Your Positivity</span></div>
+        <div class="flip-back">You find light in places I didn't even know had a door.</div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5 — CUTE LOVE NOTES
+  ========================================================= -->
+  <section id="love-notes" class="section">
+    <h2 class="section-title">Little Love Notes <i class="fa-solid fa-envelope"></i></h2>
+    <p class="section-subtitle">Click an envelope for a surprise wish.</p>
+    <div class="envelopes-grid" id="envelopes-grid"></div>
+    <div id="note-popup" class="note-popup">
+      <div class="note-paper">
+        <span id="note-close" class="note-close">&times;</span>
+        <p id="note-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6 — BIRTHDAY GIFT BOXES
+  ========================================================= -->
+  <section id="gift-boxes" class="section">
+    <h2 class="section-title">Pick a Gift <i class="fa-solid fa-gifts"></i></h2>
+    <p class="section-subtitle">Every box hides something different.</p>
+    <div class="gifts-grid">
+      <div class="gift-box glow-border" data-gift="cake">
+        <div class="box-lid">🎁</div>
+        <div class="box-reveal">🎂<span>A slice of celebration, just for you.</span></div>
+      </div>
+      <div class="gift-box glow-border" data-gift="flowers">
+        <div class="box-lid">🎁</div>
+        <div class="box-reveal">🌹<span>A bouquet as lovely as you are.</span></div>
+      </div>
+      <div class="gift-box glow-border" data-gift="letter">
+        <div class="box-lid">🎁</div>
+        <div class="box-reveal">❤️<span>A love letter, written just from the heart.</span></div>
+      </div>
+      <div class="gift-box glow-border" data-gift="song">
+        <div class="box-lid">🎁</div>
+        <div class="box-reveal">🎵<span>"Our" song, playing softly for you.</span></div>
+      </div>
+      <div class="gift-box glow-border" data-gift="secret">
+        <div class="box-lid">🎁</div>
+        <div class="box-reveal">⭐<span>A secret: you're the best thing that's happened to me.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 7 — INTERACTIVE BUTTONS
+  ========================================================= -->
+  <section id="interactive-buttons" class="section">
+    <h2 class="section-title">Tap & See <i class="fa-solid fa-hand-pointer"></i></h2>
+    <div class="buttons-row">
+      <button class="cute-btn" data-msg="You make ordinary days feel like celebrations.">Tell Me More ❤️</button>
+      <button class="cute-btn" data-msg="Okay, you clicked it. I love you. That's it. That's the surprise.">Click Me</button>
+      <button class="cute-btn" data-msg="Surprise! There's always one more surprise when it comes to you.">One More Surprise</button>
+      <button class="cute-btn" data-msg="Secret: I fall for you a little more, every single day.">Open Secret</button>
+    </div>
+    <div id="popup-modal" class="popup-modal">
+      <div class="popup-box">
+        <span id="popup-close" class="popup-close">&times;</span>
+        <p id="popup-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 8 — MINI QUIZ
+  ========================================================= -->
+  <section id="quiz" class="section">
+    <h2 class="section-title">A Tiny Quiz <i class="fa-solid fa-circle-question"></i></h2>
+    <div class="quiz-card glow-border">
+      <p id="quiz-question">What's your cutest feature?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt">A) Smile</button>
+        <button class="quiz-opt">B) Eyes</button>
+        <button class="quiz-opt">C) Everything</button>
+      </div>
+      <p id="quiz-result" class="quiz-result"></p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 9 — WISH TREE
+  ========================================================= -->
+  <section id="wish-tree" class="section">
+    <h2 class="section-title">The Wish Tree <i class="fa-solid fa-tree"></i></h2>
+    <p class="section-subtitle">Tap a glowing leaf to reveal a wish.</p>
+    <div class="tree-wrap">
+      <div class="tree">🌳</div>
+      <div class="leaves" id="leaves"></div>
+    </div>
+    <p id="tree-wish" class="tree-wish"></p>
+  </section>
+
+  <!-- =========================================================
+       SECTION 10 — MEMORY TIMELINE
+  ========================================================= -->
+  <section id="timeline" class="section">
+    <h2 class="section-title">Our Timeline</h2>
+    <div class="timeline-wrap">
+      <div class="timeline-item"><div class="dot"></div><div class="timeline-content"><h3>The Day We Met</h3><p>Everything changed on 12 October when we met at ISKCON Temple—the beginning of our forever. ❤️</p></div></div>
+      <div class="timeline-item"><div class="dot"></div><div class="timeline-content"><h3>First Smile</h3><p>Your first smile stole my heart, and in that moment, I knew life would never be the same again.
+</p></div></div>
+      <div class="timeline-item"><div class="dot"></div><div class="timeline-content"><h3>Best Memory</h3><p>Every moment with you is special, but this memory will always be my favorite because it reminds me how lucky I am to have you.
+</p></div></div>
+      <div class="timeline-item"><div class="dot"></div><div class="timeline-content"><h3>Funniest Moment</h3><p>The day we laughed until our cheeks hurt—a memory that still brings a smile to our faces every single time.
+</p></div></div>
+      <div class="timeline-item"><div class="dot"></div><div class="timeline-content"><h3>Today ❤️</h3><p>Today, I celebrate you, our journey, and the beautiful love we've built together. Here's to forever, hand in hand.</p></div></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 11 — FLOATING HEARTS GAME
+  ========================================================= -->
+  <section id="hearts-game" class="section">
+    <h2 class="section-title">Catch the Hearts <i class="fa-solid fa-heart-circle-check"></i></h2>
+    <p class="section-subtitle">Tap 20 floating hearts to unlock a surprise.</p>
+    <div class="game-score">Hearts caught: <span id="hearts-score">0</span> / 20</div>
+    <div id="game-area" class="game-area"></div>
+    <p id="game-unlock" class="game-unlock"></p>
+  </section>
+
+  <!-- =========================================================
+       SECTION 12 — FINAL SURPRISE
+  ========================================================= -->
+  <section id="final-surprise" class="section">
+    <h2 class="section-title">One Last Thing <i class="fa-solid fa-gift"></i></h2>
+    <div id="final-gift" class="final-gift">🎁</div>
+    <div id="final-message" class="final-message" hidden>
+      <h2>Happy Birthday, Meri Ashi <i class="fa-solid fa-heart beat"></i></h2>
+      <div style="width: 100%; height: 350px;">
+        <img class="" style="width: 100%; height: 350px; object-fit: contain;"src="images/handboth.jpg" loading="lazy">
+      </div>
+      <p>Kabhi socha nahi tha ki ek insaan meri zindagi ko itna khoobsurat bana dega. Lekin tumne ye kar dikhaya.<br>
+      12 October, ISKCON Temple... woh din sirf hamari love story ki shuruaat nahi thi, balki meri zindagi ka sabse khoobsurat din tha.<br>
+      Humne saath mein bahut kuch dekha, kabhi hase, kabhi roye, kabhi ladhe... par har baar hamara pyaar jeet gaya.<br>
+      Bas itna yaad rakhna...<br>Meri zindagi ki sabse khoobsurat choice tum thi, ho aur hamesha rahogi.</p>
+      <p class="final-line">Happy Birthday, meri jaan. I love you endlessly. ❤️</p>
+    </div>
+    <canvas id="fireworks-canvas"></canvas>
+  </section>
+
+  <!-- =========================================================
+       SECTION 13 — ENDING
+  ========================================================= -->
+  <section id="ending" class="section">
+    <div class="night-sky">
+      <div class="moon">🌙</div>
+      <div class="stars" id="stars"></div>
+    </div>
+    <p class="ending-text">Made with <i class="fa-solid fa-heart beat"></i> especially for you.</p>
+    <button id="replay-btn" class="glow-button small">
+      <span>Replay the Magic</span>
+      <i class="fa-solid fa-rotate-right"></i>
+    </button>
+  </section>
+
+</main>
+
+<!-- Easter Egg toast -->
+<div id="easter-egg-toast" class="easter-egg-toast">I love seeing you smile ❤️</div>
+
+<script src="script.js"></script>
+</body>
+</html>
